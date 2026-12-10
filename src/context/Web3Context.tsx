@@ -661,7 +661,9 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const newRemoteNFTs: NFT[] = [];
         const seenRemoteTokenKeys = new Set<string>();
         for (const t of tokensFromBackend) {
-          if (t.source !== 'on-chain') continue;
+          // The WIP endpoint also returns previously verified DB snapshots. Keep
+          // those visible when a Polygon RPC or token-ID indexer is unavailable.
+          if (t.source !== 'on-chain' && t.source !== 'supabase') continue;
           const contractAddr = String(t.contract_address || t.contractAddress || '').trim();
           const cleanTokenId = String(t.token_id ?? t.tokenId ?? '').replace(/^#/, '').trim();
           if (!/^0x[a-fA-F0-9]{40}$/.test(contractAddr) || !/^\d+$/.test(cleanTokenId)) continue;

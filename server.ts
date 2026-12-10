@@ -26,7 +26,7 @@ import { createPublicClient, http } from 'viem';
 import { polygon } from 'viem/chains';
 import { firebaseConfig } from './firebase-config.ts';
 import { SITE_LINKS } from './deployed-config.ts';
-import { COLLECTION_FACTORY_1000, WIP_FACTORY } from './src/config/wipCollection.ts';
+import { COLLECTION_FACTORY_1000, WIP_COLLECTION as WIP_COLLECTION_CONFIG, WIP_FACTORY, WIP_LOGO_COLLECTION } from './src/config/wipCollection.ts';
 import { collectionFactoryAbi, wipFactoryAbi } from './src/abi/polygonContracts.ts';
 
 // Prevent uncaught errors from crashing Cloud Run
@@ -220,8 +220,8 @@ export const FEE_COLLECTOR_CHAIN = "polygon";
 export const FEE_WALLET = "0xB30eE8937bB6488bE0b8EA702618a2D50Ba0C4b0";
 export const ROYALTY_WALLET = "0xBaB06d358B181eB16e3189525BCc0bc4761a3762";
 export const USDC_POLYGON = "0x3c499c542cef5e3811e1192ce70d8cc03d5c3352";
-export const WIP_COLLECTION = "0xc2eaa64D089a625A9e245c15659eF5A7EA1f5ef9";
-export const LOGO_COLLECTION = "0x675fD85FbcB13CE8080DBba780424A9e571B7f46";
+export const WIP_COLLECTION = WIP_COLLECTION_CONFIG.contractAddress;
+export const LOGO_COLLECTION = WIP_LOGO_COLLECTION.contractAddress;
 
 export const OWNER_WALLETS = [
   "0xb30ee8937bb6488be0b8ea702618a2d50ba0c4b0",
